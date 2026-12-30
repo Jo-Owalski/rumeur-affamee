@@ -138,7 +138,7 @@
       const prof = +p.dataset.profondeur;
       gsap.set(p, { y: () => innerHeight * 1.3 });
       tl.fromTo(p, { y: () => innerHeight * 1.3, rotation: i % 2 ? 50 : -50 }, { y: 0, rotation: 0, duration: 1.1, ease: 'back.out(1.1)', immediateRender: false }, de + i * .1)
-        .to(p, { y: -50 * prof, duration: a - de - 1.1 - i * .1, ease: 'none' }, de + 1.1 + i * .1)
+        .to(p, { y: () => (innerHeight > innerWidth ? -8 : -50) * prof, duration: a - de - 1.1 - i * .1, ease: 'none' }, de + 1.1 + i * .1)
         .to(p, { y: () => -innerHeight * 1.4, rotation: i % 2 ? -40 : 40, duration: .8, ease: 'power2.in' }, a + i * .05);
     });
     vol('.vol-produits', .7, 2.95);
@@ -149,8 +149,9 @@
   gsap.fromTo('.molette', { attr: { cy: 13 }, opacity: 1 }, { attr: { cy: 30 }, opacity: 0, duration: 1.3, ease: 'power2.inOut', repeat: -1, repeatDelay: .4 });
   gsap.to('.suite svg', { opacity: 0, scrollTrigger: { start: 40, end: 220, scrub: true } });
 
+  const debout = innerHeight > innerWidth;
   /* Produits et plats : un flottement léger, en continu */
-  $$('.flotte').forEach((f, i) => gsap.to(f, { y: 14, rotation: i % 2 ? 5 : -5, duration: 2.4 + i * .23, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
+  $$('.flotte').forEach((f, i) => gsap.to(f, { y: debout ? 6 : 14, rotation: (i % 2 ? 1 : -1) * (debout ? 2.5 : 5), duration: 2.4 + i * .23, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
 
   /* L'accueil s'écarte doucement quand on descend */
   gsap.timeline({ scrollTrigger: { trigger: '.accueil', start: 'top top', end: 'bottom top', scrub: true } })
@@ -189,7 +190,26 @@
     boite.addEventListener('pointerenter', e => survol = e.pointerType === 'mouse'); boite.addEventListener('pointerleave', () => survol = false);
   }
 
+  /* Flèche « il y a une suite » : visible de la première phrase jusqu'aux boutons du bas */
+  function encore() {
+    const fleche = document.querySelector('#encore'), h = document.querySelector('.histoire');
+    ScrollTrigger.create({
+      trigger: h, start: 'top 55%', endTrigger: '.rejoindre', end: 'top 96%',
+      onToggle: s => gsap.to(fleche, { autoAlpha: s.isActive ? 1 : 0, scale: s.isActive ? 1 : .5, duration: .35, ease: 'back.out(2)', overwrite: true }),
+      onUpdate: s => gsap.set('#encore .avance', { strokeDasharray: s.progress * 100 + ' 100' })
+    });
+    /* Un clic mène à la phrase suivante, puis aux partenaires */
+    const suite = e => {
+      e.preventDefault();
+      const y0 = h.offsetTop, L = h.offsetHeight - innerHeight;
+      const arrets = [.2, .5, .8].map(f => y0 + L * f).concat(document.querySelector('.rejoindre').getBoundingClientRect().bottom + scrollY - innerHeight);
+      scrollTo({ top: arrets.find(y => y > scrollY + 40) || document.body.scrollHeight, behavior: 'smooth' });
+    };
+    fleche.addEventListener('click', suite);
+    document.querySelector('.suite').addEventListener('click', suite);
+  }
+
   /* On attend la police, 2 s au plus */
   const polices = document.fonts ? document.fonts.load('40px Shrikhand') : Promise.resolve();
-  Promise.race([polices, new Promise(ok => setTimeout(ok, 2000))]).catch(() => {}).then(() => { histoire(); partenaires(); carrousel(); intro(); ScrollTrigger.refresh(); });
+  Promise.race([polices, new Promise(ok => setTimeout(ok, 2000))]).catch(() => {}).then(() => { histoire(); partenaires(); carrousel(); encore(); intro(); ScrollTrigger.refresh(); });
 })();

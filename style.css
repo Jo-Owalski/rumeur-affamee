@@ -19,7 +19,8 @@ h1 i,h2 i{display:inline-block;font-style:inherit}
 
 /* L'écran reste fixe pendant qu'on parcourt la hauteur de .histoire */
 .histoire{position:relative;--fond:var(--rouge);height:580vh;background:var(--fond);color:var(--creme)}
-.ecran{background:var(--fond);position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:clamp(20px,5vh,56px) 16px clamp(28px,8vh,88px)}
+.ecran{background:var(--fond);position:sticky;top:0;height:100vh;height:calc(100lvh + var(--barre));overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;--barre:0px;padding:clamp(20px,5vh,56px) 16px calc(clamp(28px,8vh,88px));padding-bottom:calc(clamp(28px,8vh,88px) + 100lvh - 100svh + var(--barre))}
+@media(pointer:coarse){.ecran{--barre:90px}}
 .phrases{display:grid;width:100%;max-width:1320px;align-items:center}
 .phrase{grid-area:1/1;margin:0;font:400 clamp(44px,min(8.4vw,15vh),140px)/1.04 Shrikhand,Georgia,serif;text-align:center;text-wrap:balance}
 .phrase .mot{display:inline-block;white-space:nowrap}
@@ -28,6 +29,7 @@ h1 i,h2 i{display:inline-block;font-style:inherit}
 
 /* Photos de fond, voilées aux couleurs de la marque */
 .fond{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;pointer-events:none}
+picture{display:contents}
 .f-partenaires{opacity:.24;filter:saturate(1.35)}
 .f-accueil{opacity:.42}
 .cadre{position:absolute;inset:0;overflow:hidden}
@@ -39,11 +41,10 @@ h1 i,h2 i{display:inline-block;font-style:inherit}
 .f-partenaires{top:0;height:100%}
 
 /* Produits et plats qui s'envolent (placés à leur position d'arrêt) */
-.vol{position:absolute;inset:0;pointer-events:none}
+.vol{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;pointer-events:none}
 .produitphoto{position:absolute}
 .angle{display:block;rotate:var(--angle,0deg)}
 .flotte,.flotte img{display:block;width:100%;height:auto}
-.flotte img{filter:drop-shadow(0 14px 12px #0005)}
 .p-poulet{width:20vw;left:2vw;bottom:27%;--angle:-10deg}
 .p-nuggets{width:18vw;left:19vw;bottom:1%;--angle:6deg}
 .p-crevette1{width:10vw;left:4vw;bottom:4%;--angle:20deg}
@@ -54,17 +55,21 @@ h1 i,h2 i{display:inline-block;font-style:inherit}
 .m-roule{width:11.5vw;right:21vw;bottom:5%;--angle:24deg}
 .m-shawarma{width:9vw;right:4vw;bottom:24%;--angle:-28deg}
 .m-pizza2{width:15vw;left:-3vw;top:-3%;--angle:20deg}
+/* Écran vertical : les images se rangent autour de la phrase, entières, sans toucher les bords.
+   --c = largeur de la cloche ; la rangée du bas se pose au-dessus d'elle */
 @media(max-aspect-ratio:1/1){
-.p-poulet{width:min(42vw,21vh);left:-3vw;bottom:auto;top:1%}
-.p-gambas{width:min(48vw,24vh);right:-3vw;bottom:auto;top:7%}
-.p-crevette1{width:min(21vw,11vh);left:2vw;bottom:44%}
-.p-crevette2{width:min(21vw,11vh);right:2vw;bottom:44%}
-.p-nuggets{width:min(38vw,18vh);left:-7vw;bottom:-1%}
-.p-frites{width:min(38vw,18vh);right:-6vw;bottom:0}
-.m-pizza{width:min(58vw,29vh);left:-14vw;bottom:auto;top:1%}
-.m-roule{width:min(20vw,11vh);right:7vw;bottom:auto;top:1%}
-.m-shawarma{width:min(17vw,9vh);right:1vw;bottom:39%}
-.m-pizza2{width:min(38vw,19vh);left:-14vw;top:auto;bottom:2%}}
+.vol{--c:min(76vw,50vh,560px);--rang:calc(clamp(28px,8vh,88px) + var(--c)*.7)}
+.p-poulet{width:min(25vw,13svh);left:4vw;bottom:auto;top:5svh}
+.p-gambas{width:min(31vw,16svh);left:50%;right:auto;margin-left:calc(min(31vw,16svh)/-2);bottom:auto;top:4.5svh;--angle:-8deg}
+.p-frites{width:min(27vw,14svh);right:4vw;bottom:auto;top:5svh;--angle:6deg}
+.p-nuggets{width:min(21vw,11svh);left:3vw;bottom:var(--rang);--angle:-5deg}
+.p-crevette2{width:min(20vw,10svh);right:5vw;bottom:var(--rang);--angle:-14deg}
+.p-crevette1{display:none}
+.m-pizza{width:min(35vw,17svh);left:4vw;bottom:auto;top:4svh}
+.m-roule{width:min(14vw,7svh);right:10vw;bottom:auto;top:3.5svh}
+.m-pizza2{width:min(26vw,13svh);left:4vw;top:auto;bottom:var(--rang);--angle:8deg}
+.m-shawarma{width:min(11.5vw,5.6svh);right:9vw;bottom:var(--rang)}
+.f-locale,.f-livraison{filter:none}}
 
 /* Repère de défilement, posé sur la bande rouge */
 .suite{position:absolute;left:50%;top:100%;translate:-50% 0;display:grid;place-items:center;width:64px;height:12vh;height:12svh;min-height:52px}
@@ -94,17 +99,26 @@ h2{margin:0 16px clamp(28px,4vw,52px);font:400 clamp(32px,5vw,64px)/1.1 Shrikhan
 .bouton:hover{scale:1.03;box-shadow:0 10px 24px #0003}
 .bouton:active{scale:.97}
 .bouton:focus-visible{outline:3px solid var(--noir);outline-offset:4px}
-@media(max-width:560px){.bouton{width:100%;max-width:360px;justify-content:flex-start}}
 footer{position:relative;background:var(--noir);color:var(--creme);text-align:center;padding:clamp(40px,5vw,72px) 16px 20px}
 .logo-pied{display:block;width:clamp(230px,24vw,340px);margin:auto}
 footer a{display:block;width:max-content;margin:28px auto 0;padding:8px;color:inherit;font-size:16px;text-underline-offset:3px}
+
+/* Flèche qui reste visible tant qu'il y a une suite ; l'anneau montre l'avancée */
+#encore{position:fixed;z-index:5;left:50%;bottom:max(1.4svh,env(safe-area-inset-bottom));width:min(64px,11.5svh);aspect-ratio:1;margin-left:calc(min(64px,11.5svh)/-2);padding:0;border:0;border-radius:50%;background:var(--creme);box-shadow:0 6px 20px #0006;cursor:pointer;opacity:0;visibility:hidden}
+#encore svg{display:block;width:100%;fill:none;stroke:var(--rouge);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#encore .tour{stroke-width:4;opacity:.2}
+#encore .avance{stroke-width:4;stroke-dasharray:0 100;transform:rotate(-90deg);transform-origin:50% 50%}
+#encore .fleche{animation:descend 1.3s ease-in-out infinite}
+#encore:focus-visible{outline:3px solid var(--noir);outline-offset:3px}
+@keyframes descend{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+html:not(.anime) #encore{display:none}
 
 /* Écran rouge pendant le chargement, retiré par animation.js */
 .attente body{background:var(--rouge)}
 .attente main,.attente footer{visibility:hidden}
 /* Sans animation : tout est affiché, sans mouvement */
 html:not(.anime) .histoire{height:auto}
-html:not(.anime) .ecran{position:static;height:auto;display:block;text-align:center}
+html:not(.anime) .ecran{position:static;height:auto;padding-bottom:40px;display:block;text-align:center}
 html:not(.anime) .phrases{display:block;margin:auto}
 html:not(.anime) .phrase{font-size:clamp(34px,6vw,84px);margin:0 0 .6em}
 html:not(.anime) #grande{margin:auto}
@@ -114,3 +128,12 @@ html:not(.anime) .suite{display:none}
 html:not(.anime) .vol,html:not(.anime) .ecran .fond{display:none}
 html:not(.anime) .carrousel{overflow-x:auto}
 html:not(.anime) .piste{padding:0 16px}
+
+/* Téléphone : boutons et flèche plus petits */
+@media(max-width:600px),(max-height:480px){
+.rejoindre{gap:12px}
+.bouton{gap:9px;min-height:46px;padding:6px 18px 6px 14px;border-width:2px;font-size:16px}
+.bouton svg{width:24px;height:24px}
+#encore{--t:min(46px,11.5svh);width:var(--t);margin-left:calc(var(--t)/-2)}
+}
+@media(max-width:600px){.bouton{font-size:min(15.5px,4.3vw);width:100%;max-width:312px;justify-content:flex-start;white-space:nowrap}}
