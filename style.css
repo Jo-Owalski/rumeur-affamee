@@ -1,0 +1,116 @@
+/* La Rumeur Affamée : couleurs de la marque */
+:root{--rouge:#C62828;--creme:#FFF8E7;--noir:#212121}
+@font-face{font-family:Shrikhand;src:url(polices/Shrikhand-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(polices/EBGaramond.woff2) format("woff2");font-weight:400 800;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--noir);font:600 20px/1.35 "EB Garamond",Garamond,Georgia,serif}
+html,body{overflow-x:hidden;overflow-x:clip}
+main{overflow:clip}
+ul{list-style:none;margin:0;padding:0}
+.rouge{fill:var(--rouge)}.creme{fill:var(--creme)}.noir{fill:var(--noir)}
+
+.accueil{position:relative;z-index:1;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.5vh,28px);padding:clamp(20px,4vh,48px) 16px}
+h1{position:relative;margin:0;font:400 clamp(40px,min(13.6vw,19vh),190px)/1 Shrikhand,Georgia,serif;text-align:center;white-space:nowrap}
+h1 i,h2 i{display:inline-block;font-style:inherit}
+#cloche{position:relative;z-index:2;border:0;padding:0;background:none;cursor:pointer;width:min(86vw,54vh,620px);-webkit-tap-highlight-color:transparent}
+#cloche:focus-visible{outline:4px solid var(--noir);outline-offset:8px;border-radius:12px}
+#logo{display:block;width:100%;overflow:visible}
+
+/* L'écran reste fixe pendant qu'on parcourt la hauteur de .histoire */
+.histoire{position:relative;--fond:var(--rouge);height:580vh;background:var(--fond);color:var(--creme)}
+.ecran{background:var(--fond);position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:clamp(20px,5vh,56px) 16px clamp(28px,8vh,88px)}
+.phrases{display:grid;width:100%;max-width:1320px;align-items:center}
+.phrase{grid-area:1/1;margin:0;font:400 clamp(44px,min(8.4vw,15vh),140px)/1.04 Shrikhand,Georgia,serif;text-align:center;text-wrap:balance}
+.phrase .mot{display:inline-block;white-space:nowrap}
+#grande{display:block;width:min(76vw,50vh,560px);overflow:visible}
+#grande .vapeur,#grande .traits,#grande .roues{opacity:0}
+
+/* Photos de fond, voilées aux couleurs de la marque */
+.fond{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;pointer-events:none}
+.f-partenaires{opacity:.24;filter:saturate(1.35)}
+.f-accueil{opacity:.42}
+.cadre{position:absolute;inset:0;overflow:hidden}
+.f-locale,.f-livraison{filter:grayscale(1) contrast(1.15) blur(1.5px);mix-blend-mode:multiply;opacity:0}
+.f-plats{opacity:0}
+.phrases,#grande{position:relative}
+.fin{position:relative;overflow:hidden;overflow:clip}
+.fin>section{position:relative}
+.f-partenaires{top:0;height:100%}
+
+/* Produits et plats qui s'envolent (placés à leur position d'arrêt) */
+.vol{position:absolute;inset:0;pointer-events:none}
+.produitphoto{position:absolute}
+.angle{display:block;rotate:var(--angle,0deg)}
+.flotte,.flotte img{display:block;width:100%;height:auto}
+.flotte img{filter:drop-shadow(0 14px 12px #0005)}
+.p-poulet{width:20vw;left:2vw;bottom:27%;--angle:-10deg}
+.p-nuggets{width:18vw;left:19vw;bottom:1%;--angle:6deg}
+.p-crevette1{width:10vw;left:4vw;bottom:4%;--angle:20deg}
+.p-gambas{width:21vw;right:3vw;bottom:45%;--angle:-14deg}
+.p-frites{width:20vw;right:2vw;bottom:5%;--angle:8deg}
+.p-crevette2{width:10vw;right:24vw;bottom:9%;--angle:-24deg}
+.m-pizza{width:29vw;left:2vw;bottom:9%;--angle:-12deg}
+.m-roule{width:11.5vw;right:21vw;bottom:5%;--angle:24deg}
+.m-shawarma{width:9vw;right:4vw;bottom:24%;--angle:-28deg}
+.m-pizza2{width:15vw;left:-3vw;top:-3%;--angle:20deg}
+@media(max-aspect-ratio:1/1){
+.p-poulet{width:min(42vw,21vh);left:-3vw;bottom:auto;top:1%}
+.p-gambas{width:min(48vw,24vh);right:-3vw;bottom:auto;top:7%}
+.p-crevette1{width:min(21vw,11vh);left:2vw;bottom:44%}
+.p-crevette2{width:min(21vw,11vh);right:2vw;bottom:44%}
+.p-nuggets{width:min(38vw,18vh);left:-7vw;bottom:-1%}
+.p-frites{width:min(38vw,18vh);right:-6vw;bottom:0}
+.m-pizza{width:min(58vw,29vh);left:-14vw;bottom:auto;top:1%}
+.m-roule{width:min(20vw,11vh);right:7vw;bottom:auto;top:1%}
+.m-shawarma{width:min(17vw,9vh);right:1vw;bottom:39%}
+.m-pizza2{width:min(38vw,19vh);left:-14vw;top:auto;bottom:2%}}
+
+/* Repère de défilement, posé sur la bande rouge */
+.suite{position:absolute;left:50%;top:100%;translate:-50% 0;display:grid;place-items:center;width:64px;height:12vh;height:12svh;min-height:52px}
+.suite svg{height:min(48px,8svh);fill:none;stroke:var(--creme);stroke-width:2.6}
+.suite .molette{fill:var(--creme);stroke:none}
+.suite:focus-visible{outline:3px solid var(--creme);outline-offset:-6px}
+
+.partenaires{padding:clamp(56px,8vw,112px) 0 clamp(32px,5vw,64px);text-align:center}
+h2{margin:0 16px clamp(28px,4vw,52px);font:400 clamp(32px,5vw,64px)/1.1 Shrikhand,Georgia,serif;color:var(--rouge);text-wrap:balance}
+.carrousel{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.carrousel.defile{cursor:grab}
+.carrousel.tire{cursor:grabbing}
+.piste{display:flex;width:max-content;margin-inline:auto}
+.defile .piste{margin:0;will-change:transform}
+.carte{flex:none;width:clamp(250px,26vw,350px);aspect-ratio:1/1.08;margin-right:clamp(16px,2vw,28px);padding:28px;border-radius:24px;display:grid;place-content:center;justify-items:center;background:#fff}
+.carte:last-child:not([aria-hidden]){margin-right:0}
+.defile .carte:last-child{margin-right:clamp(16px,2vw,28px)}
+.carte img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+
+.rejoindre{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:clamp(28px,4vw,56px) 16px clamp(64px,8vw,120px)}
+.bouton{--vert:#25D366;display:flex;align-items:center;justify-content:center;gap:14px;min-height:72px;padding:12px 34px 12px 26px;border:3px solid var(--vert);border-radius:99px;background:#fff;color:var(--noir);font-size:clamp(20px,1.8vw,25px);line-height:1.15;font-weight:700;text-decoration:none;transition:scale .2s,box-shadow .2s}
+.bouton svg{flex:none;width:38px;height:38px;fill:var(--vert)}
+.bouton.plein{background:var(--vert)}
+.bouton.plein svg{fill:#fff}
+.bouton.facebook{background:#0866FF;border-color:#0866FF;color:#fff}
+.bouton.facebook svg{fill:#fff}
+.bouton:hover{scale:1.03;box-shadow:0 10px 24px #0003}
+.bouton:active{scale:.97}
+.bouton:focus-visible{outline:3px solid var(--noir);outline-offset:4px}
+@media(max-width:560px){.bouton{width:100%;max-width:360px;justify-content:flex-start}}
+footer{position:relative;background:var(--noir);color:var(--creme);text-align:center;padding:clamp(40px,5vw,72px) 16px 20px}
+.logo-pied{display:block;width:clamp(230px,24vw,340px);margin:auto}
+footer a{display:block;width:max-content;margin:28px auto 0;padding:8px;color:inherit;font-size:16px;text-underline-offset:3px}
+
+/* Écran rouge pendant le chargement, retiré par animation.js */
+.attente body{background:var(--rouge)}
+.attente main,.attente footer{visibility:hidden}
+/* Sans animation : tout est affiché, sans mouvement */
+html:not(.anime) .histoire{height:auto}
+html:not(.anime) .ecran{position:static;height:auto;display:block;text-align:center}
+html:not(.anime) .phrases{display:block;margin:auto}
+html:not(.anime) .phrase{font-size:clamp(34px,6vw,84px);margin:0 0 .6em}
+html:not(.anime) #grande{margin:auto}
+html:not(.anime) #grande .produits{display:none}
+html:not(.anime) #grande .vapeur{opacity:1}
+html:not(.anime) .suite{display:none}
+html:not(.anime) .vol,html:not(.anime) .ecran .fond{display:none}
+html:not(.anime) .carrousel{overflow-x:auto}
+html:not(.anime) .piste{padding:0 16px}
