@@ -96,6 +96,14 @@ h2{margin:0 16px clamp(28px,4vw,52px);font:400 clamp(32px,5vw,64px)/1.1 Shrikhan
 .bouton.plein svg{fill:#fff}
 .bouton.facebook{background:#0866FF;border-color:#0866FF;color:#fff}
 .bouton.facebook svg{fill:#fff}
+.bouton.appel{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.bouton.appel svg{fill:#fff}
+.infos{flex-basis:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(18px,2.4vw,34px);text-align:center;color:var(--noir)}
+.infos p{margin:0;font-size:clamp(19px,1.7vw,24px);font-weight:700}
+.numero{color:var(--rouge);font:400 clamp(36px,4vw,56px)/1.1 Shrikhand,serif;text-decoration:none;white-space:nowrap}
+.numero:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.numero:focus-visible{outline:3px solid var(--noir);outline-offset:4px;border-radius:8px}
+.duo{display:flex;justify-content:center;gap:14px;margin-top:8px}
 .bouton:hover{scale:1.03;box-shadow:0 10px 24px #0003}
 .bouton:active{scale:.97}
 .bouton:focus-visible{outline:3px solid var(--noir);outline-offset:4px}
@@ -136,4 +144,4 @@ html:not(.anime) .piste{padding:0 16px}
 .bouton svg{width:24px;height:24px}
 #encore{--t:min(46px,11.5svh);width:var(--t);margin-left:calc(var(--t)/-2)}
 }
-@media(max-width:600px){.bouton{font-size:min(15.5px,4.3vw);width:100%;max-width:312px;justify-content:flex-start;white-space:nowrap}}
+@media(max-width:600px){.bouton{font-size:min(15.5px,4.3vw);width:100%;max-width:312px;justify-content:flex-start;white-space:nowrap}.duo{width:100%;max-width:312px;gap:12px}.duo .bouton{justify-content:center;width:auto;flex:1}}

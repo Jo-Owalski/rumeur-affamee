@@ -207,7 +207,7 @@
       e.preventDefault();
       const y0 = h.offsetTop, L = h.offsetHeight - innerHeight;
       const depart = trajet ? trajet.vars.y : scrollY;
-      const arrets = [.2, .5, .8].map(f => y0 + L * f).concat(document.querySelector('.rejoindre').getBoundingClientRect().bottom + scrollY - innerHeight);
+      const arrets = [.2, .5, .8].map(f => y0 + L * f).concat(scrollY + Math.min(document.querySelector('.rejoindre').getBoundingClientRect().bottom - innerHeight, document.querySelector('h2').getBoundingClientRect().top - 40));
       const but = arrets.find(y => y > depart + 40) || document.documentElement.scrollHeight - innerHeight;
       stop();
       if (scrollY < y0 + L * .1) return scrollTo({ top: but, behavior: 'smooth' });
