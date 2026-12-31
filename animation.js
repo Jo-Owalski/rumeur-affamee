@@ -198,7 +198,7 @@
       onToggle: s => gsap.to(fleche, { autoAlpha: s.isActive ? 1 : 0, scale: s.isActive ? 1 : .5, duration: .35, ease: 'back.out(2)', overwrite: true }),
       onUpdate: s => gsap.set('#encore .avance', { strokeDasharray: s.progress * 100 + ' 100' })
     });
-    /* Un clic mène à la phrase suivante, puis aux partenaires. Depuis l'accueil, défilement normal ;
+    /* Un clic mène à la phrase suivante, puis aux partenaires et aux boutons. Depuis l'accueil, défilement normal ;
        ensuite la page descend lentement pour laisser voir l'animation. Le doigt ou la molette reprend la main. */
     let trajet;
     const stop = () => { if (trajet) { trajet.kill(); trajet = null; } };
@@ -207,7 +207,7 @@
       e.preventDefault();
       const y0 = h.offsetTop, L = h.offsetHeight - innerHeight;
       const depart = trajet ? trajet.vars.y : scrollY;
-      const arrets = [.2, .5, .8].map(f => y0 + L * f).concat(scrollY + Math.min(document.querySelector('.rejoindre').getBoundingClientRect().bottom - innerHeight, document.querySelector('h2').getBoundingClientRect().top - 40));
+      const arrets = [.2, .5, .8].map(f => y0 + L * f).concat(scrollY + document.querySelector('.partenaires').getBoundingClientRect().top, scrollY + document.querySelector('.rejoindre').getBoundingClientRect().bottom - innerHeight);
       const but = arrets.find(y => y > depart + 40) || document.documentElement.scrollHeight - innerHeight;
       stop();
       if (scrollY < y0 + L * .1) return scrollTo({ top: but, behavior: 'smooth' });
